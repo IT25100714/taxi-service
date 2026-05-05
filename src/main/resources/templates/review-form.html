@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxi Service Feedback</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; align-items: center; }
+        .review-card { border: none; border-radius: 20px; overflow: hidden; }
+        .card-header { background-color: #007bff; color: white; text-align: center; padding: 2rem; }
+        .btn-submit { background: #007bff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background: #0056b3; transform: translateY(-2px); }
+        .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+        .star-rating input { display: none; }
+        .star-rating label { font-size: 2rem; color: #ddd; cursor: pointer; transition: 0.2s; }
+        .star-rating input:checked ~ label { color: #ffc107; }
+        .star-rating label:hover, .star-rating label:hover ~ label { color: #ffdb70; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card review-card shadow-lg">
+                <div class="card-header">
+                    <i class="fas fa-taxi fa-3x mb-3"></i>
+                    <h3 class="mb-0">How was your ride?</h3>
+                    <small class="opacity-75">Trip ID: #789</small>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/submit-review}" th:object="${review}" method="post">
+
+                        <div class="mb-4">
+                            <label class="form-label d-block fw-bold">Overall Rating</label>
+                            <div class="star-rating">
+                                <input type="radio" id="5-stars" th:field="*{rating}" value="5" />
+                                <label for="5-stars" class="fas fa-star"></label>
+                                <input type="radio" id="4-stars" th:field="*{rating}" value="4" />
+                                <label for="4-stars" class="fas fa-star"></label>
+                                <input type="radio" id="3-stars" th:field="*{rating}" value="3" />
+                                <label for="3-stars" class="fas fa-star"></label>
+                                <input type="radio" id="2-stars" th:field="*{rating}" value="2" />
+                                <label for="2-stars" class="fas fa-star"></label>
+                                <input type="radio" id="1-star" th:field="*{rating}" value="1" />
+                                <label for="1-star" class="fas fa-star"></label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="comment" class="form-label fw-bold">Tell us more</label>
+                            <textarea class="form-control" th:field="*{comment}" rows="4"
+                                      placeholder="What could we do better?" style="border-radius: 12px;"></textarea>
+                        </div>
+
+                        <input type="hidden" th:field="*{tripId}" value="789">
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
